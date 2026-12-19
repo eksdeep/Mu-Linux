@@ -410,9 +410,9 @@ int Scene_CharSelect(void)
                             /* 2 */ "Fairy Elf",
                             /* 3 */ "Magic Gladiator",
                             /* 4 */ "Soul Master",
-                            /* 5 */ "Blade Knight",
+                            /* 5 */ "Blade Master",   // Blade Knight (klass 9) renombrado: 0.97k no tiene 3a clase
                             /* 6 */ "Muse Elf",
-                            /* 7 */ "Blade Master",   // 3rd class del DK (custom): DBClass 22
+                            /* 7 */ "",
                             /* 8.. */ "", "", "", "", "", "", "", ""
                         };
                         const char* cn = kClassNames[cidx & 0xF];
