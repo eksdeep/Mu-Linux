@@ -56,7 +56,7 @@ void CCamera3D::Drag(int x, int y)
 // el 200 % del valor inicial, de a 2 grados.
 bool CCamera3D::Wheel(int delta)
 {
-    if (!m_Enabled || m_Dragging || SceneFlag != 5 || delta == 0) return false;
+    if (m_Dragging || SceneFlag != 5 || delta == 0) return false;   // zoom con la rueda tambien sin la camara 3D (F10)
     if (delta < 0 && m_Fov <= kDefaultFov * 2.0f) m_Fov += 2.0f;
     if (delta > 0 && m_Fov >= kDefaultFov * 0.5f) m_Fov -= 2.0f;
     return true;
