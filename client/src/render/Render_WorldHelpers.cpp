@@ -1249,8 +1249,9 @@ void EffectPool_TickRenderState() {
         o.Visible = (BYTE)Frustum_TestSphere(o.Position, 400.0f);
         if (!o.Visible) continue;
         if ((o.Type==239 || (o.Type==244 && (float)o.LifeTime>10.0f)) && o.Owner) {
-            const int model = *((BYTE *)o.Owner + 136) + ITEM_MODEL_BASE;
-            if (model >= 0 && model < 1024 && Hero) {
+            int model = (int)AsCharacter(o.Owner)->Weapon[0].Type;
+            model = gContentCatalog.EntityDrawModel((const void*)o.Owner, model);
+            if (model >= 0 && model < 8192 && Hero) {
                 if (o.Type==239) o.Direction[2] -= 30.0f;
                 MaterialVisuals_PrepareWeaponObject(&o,model);
             }
