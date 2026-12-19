@@ -3,6 +3,7 @@
 
 #include "stdafx.h"
 #include "render/MaterialVisuals.h"
+#include "assets/data/ContentCatalog.h"
 #include "globals.h"
 #include "functions.h"
 
@@ -67,8 +68,9 @@ void __cdecl ItemDrop_RenderGroundWeapon(intptr_t o) {
     const intptr_t owner = (intptr_t)((OBJECT*)(uintptr_t)(o))->Owner;
     if (!owner || !Models || !Hero) return;
 
-    const int model_id = *(unsigned char*)(owner + 136) + ITEM_MODEL_BASE;
-    if (model_id < 0 || model_id >= 1024) return;
+    int model_id = (int)AsCharacter(owner)->Weapon[0].Type;
+    model_id = gContentCatalog.EntityDrawModel((const void*)owner, model_id);
+    if (model_id < 0 || model_id >= 8192) return;
 
     const auto *sample=MaterialVisuals_ObjectSample((void *)o,model_id);
     MaterialVisualScope material(sample);
