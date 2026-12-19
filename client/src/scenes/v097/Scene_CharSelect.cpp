@@ -412,7 +412,7 @@ int Scene_CharSelect(void)
                             /* 4 */ "Soul Master",
                             /* 5 */ "Blade Knight",
                             /* 6 */ "Muse Elf",
-                            /* 7 */ "",
+                            /* 7 */ "Blade Master",   // 3rd class del DK (custom): DBClass 22
                             /* 8.. */ "", "", "", "", "", "", "", ""
                         };
                         const char* cn = kClassNames[cidx & 0xF];
