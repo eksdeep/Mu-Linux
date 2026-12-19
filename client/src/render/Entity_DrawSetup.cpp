@@ -432,7 +432,9 @@ void __cdecl RenderPartObjectEffect(intptr_t param_1, int param_2, float *param_
                 RenderPartObjectBodyColor(this_, param_1, param_2, param_4, extraFlag | 0x48, 1.0f, 0xffffffff);
                 didExtraRender = true;
             }
-            else if (ItemLevel < 12) {
+            else {
+                // +11 y siguientes (+12..+15): el 0.97k cortaba en +11 y los +12..+15
+                // quedaban sin brillo.  El último tramo vale para todos.
                 // +11 — además Entity_SetModelColorAlt con flag 0x240 (extra mesh)
                 *(float *)&((BMD*)(uintptr_t)(this_))->BodyLight[0] = param_3[0] * 0.89999998f;
                 *(float *)&((BMD*)(uintptr_t)(this_))->BodyLight[1] = param_3[1] * 0.89999998f;
