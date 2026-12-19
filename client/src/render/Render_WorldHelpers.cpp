@@ -863,8 +863,10 @@ void __cdecl RenderWheelWeapon(intptr_t o)
     if (!owner) return;
 
     // Modelo del arma = itemType + 400 (owner+136 = índice del item).
-    const int model_id = *(unsigned char*)(owner + 136) + ITEM_MODEL_BASE;
-    if (model_id < 0 || model_id >= 1024) return;
+    // Modelo del arma puesto: el propio del catalogo si lo tiene (custom), si no el logico.
+    int model_id = (int)AsCharacter(owner)->Weapon[0].Type;
+    model_id = gContentCatalog.EntityDrawModel((const void*)owner, model_id);
+    if (model_id < 0 || model_id >= 8192) return;
 
     const auto *sample=MaterialVisuals_ObjectSample((void *)o,model_id);
     MaterialVisualScope material(sample);
