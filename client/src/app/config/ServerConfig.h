@@ -44,6 +44,6 @@ constexpr char           ClientVersion[]     = "0.97.40";
 // User/Cache/<server>/server.pub, que se puede editar.  Con clave, ésa es la
 // raíz y ningún archivo la pisa; si está mal escrita no se conecta a ningún
 // server (ver net/ServerTrust.h).
-constexpr char           ServerPublicKey[]   = "dea4e0def3acf9629a0e87146dc7c4d050d17c6eb9881873c5b1688c65df4c44";
+constexpr char           ServerPublicKey[]   = "40df8348e674a43edb53a4407f92a4cf3a999dd2cdc57a567823d689d9d53fd0";
 
 } // namespace ServerConfig
